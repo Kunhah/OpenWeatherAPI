@@ -7,6 +7,7 @@ from .database import Base
 
 
 class WeatherRecord(Base):
+    """Registro do clima de uma cidade em um determinado momento."""
 
     __tablename__ = "weather_records"
 
