@@ -1,0 +1,22 @@
+[project]
+name = "openweather-api"
+version = "1.0.0"
+description = "Coleta dados climáticos da OpenWeather, armazena no PostgreSQL e expõe via API REST."
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/W: pycodestyle (PEP 8) | F: pyflakes (imports e variáveis não usados)
+# I: ordenação de imports  | UP: sintaxe moderna do Python | B: bugs comuns
+select = ["E", "W", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.flake8-bugbear]
+# Permite o padrão do FastAPI: db: Session = Depends(get_db)
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query"]
+
+[tool.black]
+line-length = 88
+target-version = ["py312"]
