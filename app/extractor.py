@@ -1,5 +1,6 @@
 import logging
 import os
+from datetime import UTC, datetime
 
 import requests
 from sqlalchemy.exc import SQLAlchemyError
@@ -54,6 +55,7 @@ def save_weather(db: Session, data: dict) -> WeatherRecord:
         pressure=data["main"]["pressure"],
         description=data["weather"][0]["description"],
         wind_speed=data["wind"]["speed"],
+        measured_at=datetime.fromtimestamp(data["dt"], tz=UTC),
     )
     db.add(record)
     db.commit()
