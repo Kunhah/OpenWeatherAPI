@@ -1,0 +1,25 @@
+# Arquivos que não devem ir para o contexto do build do Docker
+
+# Segredos
+.env
+.env.*
+
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ruff_cache/
+
+# Editores
+.idea/
+.vscode/
+
+# Dados e scripts locais
+pgdata/
+scripts/
+*.log
