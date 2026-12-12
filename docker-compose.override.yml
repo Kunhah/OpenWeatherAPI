@@ -1,0 +1,7 @@
+# Desenvolvimento local: o Docker Compose carrega este arquivo automaticamente
+# e builda a API a partir do código. O Dokploy roda com -f docker-compose.yml
+# e ignora este arquivo, usando a imagem publicada no Docker Hub.
+services:
+  api:
+    build: .
+    image: openweather-api:local
