@@ -1,3 +1,5 @@
+# Compose de produção (Dokploy/VPS): usa a imagem publicada no Docker Hub,
+# sem build. Para atualizar, publique com scripts/publish_images.sh e troque a tag.
 services:
   db:
     image: postgres:16
@@ -7,13 +9,10 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:?Defina POSTGRES_USER no .env}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no .env}
       POSTGRES_DB: ${POSTGRES_DB:-weather_db}
-      POSTGRES_READONLY_USER: ${POSTGRES_READONLY_USER:-}
-      POSTGRES_READONLY_PASSWORD: ${POSTGRES_READONLY_PASSWORD:-}
     ports:
       - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ./db/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
@@ -21,8 +20,7 @@ services:
       retries: 10
 
   api:
-    build: .
-    image: ${API_IMAGE:-openweather-api:latest}
+    image: ${API_IMAGE:-docker.io/kunhah/openweather-api:20261212-003959-a2b28c39}
     container_name: weather_api
     restart: unless-stopped
     environment:
